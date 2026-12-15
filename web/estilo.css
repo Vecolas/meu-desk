@@ -1,0 +1,90 @@
+/* Disposicao do cliente. Cores, raios e botoes vem de sistema.css.
+   Decisao: a tela remota ocupa tudo; a interface flutua por cima. */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--fundo);
+  color: var(--texto); font: 14px/1.4 var(--fonte); }
+
+#entrada { position: fixed; inset: 0; margin: auto; width: min(300px, calc(100% - 32px)); height: max-content; display: grid; gap: 10px; }
+#entrada h1 { margin: 0 0 14px; font-size: 22px; font-weight: 600; }
+#entrada label { color: var(--fraco); }
+#entrada .campo, #entrada .bt { min-height: 42px; font-size: 16px; }
+#l-lembrar { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+#erro { color: var(--perigo); margin: 0; min-height: 1.4em; }
+
+#palco { position: fixed; inset: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+#tela { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#cursor { position: absolute; left: 0; top: 0; width: 14px; height: 21px; pointer-events: none; will-change: transform; display: none; }
+/* 16px evita o zoom automatico do navegador; quase transparente porque so serve para receber texto. */
+#teclado { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0.01; border: 0; padding: 0; resize: none;
+  font-size: 16px; pointer-events: none; }
+
+/* Largura fixa e algarismos iguais: o texto nao pode dancar quando o numero ganha um digito. */
+#medidor { position: fixed; right: 4px; bottom: 3px; z-index: 1; width: 15ch; text-align: right; pointer-events: none; opacity: 0.55;
+  color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000; font: 10px/1 var(--mono); white-space: pre; }
+
+#barra { position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 3; max-width: 100vw; display: flex; gap: var(--passo);
+  padding: var(--passo); background: var(--sup-1); border: 1px solid var(--linha); border-top: 0; border-radius: 0 0 var(--raio) var(--raio); }
+#itens { display: flex; gap: var(--passo); overflow-x: auto; scrollbar-width: none; }
+#telas { display: flex; gap: var(--passo); }
+#barra.recolhida #itens { display: none; }
+#barra.recolhida { opacity: 0.6; }
+
+/* ---- menu circular */
+#hub { position: fixed; left: 0; top: 0; z-index: 7; width: 52px; height: 52px; margin: -26px 0 0 -26px; padding: 0; border-radius: 50%;
+  display: grid; place-items: center; background: var(--sup-1); color: var(--texto); border: 1px solid var(--fraco); cursor: pointer; opacity: 0.8;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+#hub[aria-expanded="true"], #hub:hover { opacity: 1; }
+#hub .ic { width: 22px; height: 22px; }
+/* Com o clique preso e o menu fechado, o botao e o unico lugar que pode avisar. */
+#hub.ligado { border: 3px solid var(--sinal); opacity: 1; }
+#veu { position: fixed; inset: 0; z-index: 5; background: rgb(0 0 0 / 0.35); }
+#disco { position: fixed; z-index: 6; border-radius: 50%; background: var(--linha); border: 1px solid var(--fraco); overflow: hidden; }
+#disco button { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: var(--sup-1); color: var(--texto);
+  cursor: pointer; font: 600 12px/1.2 var(--fonte); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#disco button:focus-visible, #disco button:active { background: var(--sup-3); outline: none; }
+@media (hover: hover) { #disco button:hover { background: var(--sup-3); } }
+#disco span { position: absolute; width: 76px; margin: -21px 0 0 -38px; display: grid; justify-items: center; gap: 4px; pointer-events: none; }
+#disco .ic { width: 22px; height: 22px; }
+#disco button[aria-pressed="true"] span { color: var(--sinal); }
+@media (prefers-reduced-motion: no-preference) {
+  #hub.solto { transition: left 0.12s, top 0.12s; }
+}
+
+/* ---- teclados */
+#dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; background: var(--sup-1); border-top: 1px solid var(--linha); }
+#teclas { display: flex; gap: var(--passo); overflow-x: auto; padding: var(--passo); scrollbar-width: none; }
+#teclas .tecla { min-width: 46px; min-height: 42px; flex: none; }
+#atalhos { max-height: 46vh; overflow-y: auto; padding: 6px; }
+#teclado-tela { max-width: 1180px; margin: 0 auto; padding: 6px; }
+#fileiras { display: grid; gap: var(--passo); margin-top: 6px; }
+.fileira { display: flex; gap: var(--passo); }
+/* Base zero: a largura sai so do flex-grow, e nao do tamanho do rotulo. */
+.fileira .tecla { flex: 1 1 0; min-width: 0; min-height: clamp(28px, 5vh, 42px); padding: 0; font-weight: 400; }
+#teclado-tela header, #atalhos header { display: flex; align-items: center; gap: var(--passo); }
+#teclado-tela h2, #atalhos h2 { margin: 0 auto 0 4px; font-size: 14px; font-weight: 600; }
+#atalhos h3 { margin: 10px 4px 5px; font-size: 12px; font-weight: 600; color: var(--fraco); }
+#atalhos .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: var(--passo); }
+body:not(.toque) #atalhos { max-width: 1180px; max-height: 34vh; margin: 0 auto; }
+
+#aviso { position: fixed; left: 50%; top: 56px; transform: translateX(-50%); z-index: 10; width: max-content; max-width: min(520px, calc(100vw - 24px));
+  background: var(--sup-2); border: 1px solid var(--linha); border-left: 3px solid var(--claro); border-radius: var(--raio); padding: 10px 14px; pointer-events: none; }
+
+/* ---- paineis */
+.painel { position: fixed; z-index: 9; inset: 48px 12px 12px; margin: auto; max-width: 980px; max-height: 720px; background: var(--sup-1);
+  border: 1px solid var(--linha); border-radius: var(--raio); display: flex; flex-direction: column; overflow: hidden; }
+.painel.estreito { max-width: 400px; height: max-content; max-height: calc(100% - 60px); overflow-y: auto; margin-top: 0; }
+.painel header { display: flex; align-items: center; gap: var(--passo); padding: 6px 6px 6px 14px; border-bottom: 1px solid var(--linha); }
+.painel h2 { margin: 0 auto 0 0; font-size: 15px; font-weight: 600; }
+.painel > label { display: flex; align-items: center; gap: 10px; padding: 8px 14px; }
+.painel > label select, .painel > label input[type="range"] { margin-left: auto; max-width: 60%; }
+.painel > .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 12px 14px; }
+#conexao, #dispositivos { color: var(--fraco); font-size: 12px; margin: 0; padding: 0 14px 12px; }
+#xterm { flex: 1; min-height: 0; padding: 6px; background: #000; }
+#pasta { margin: 0; padding: 10px 14px; color: var(--fraco); overflow-wrap: anywhere; }
+#lista { list-style: none; margin: 0; padding: 0 6px 6px; overflow-y: auto; flex: 1; }
+#lista .bt { width: 100%; justify-content: space-between; text-align: left; font-weight: 400; white-space: normal; }
+#lista span:first-child { overflow-wrap: anywhere; }
+#lista span + span { color: var(--fraco); white-space: nowrap; }
+
+body.app .so-navegador, body:not(.toque) .so-toque, body.toque .so-pc { display: none !important; }

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Meu Desk</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-visual">
+<meta name="theme-color" content="#151617">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="stylesheet" href="vendor/xterm.css">
+<link rel="stylesheet" href="sistema.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 20 20"><path d="M3 5.500h14M3 10h14M3 14.500h14"/></symbol>
+  <symbol id="i-teclado" viewBox="0 0 20 20"><path d="M2 5h16v10H2zM5 8h.1M8.300 8h.1M11.600 8h.1M15 8h.1M6 12h8"/></symbol>
+  <symbol id="i-baixar" viewBox="0 0 20 20"><path d="M2 2.500h16v8.500H2zM5 5.500h.1M8.300 5.500h.1M11.600 5.500h.1M15 5.500h.1M6 8.300h8M7 14.500l3 3 3-3"/></symbol>
+  <symbol id="i-atalhos" viewBox="0 0 20 20"><path d="M2.500 2.500h6v6h-6zM11.500 2.500h6v6h-6zM2.500 11.500h6v6h-6zM11.500 14.500h6M14.500 11.500v6"/></symbol>
+  <symbol id="i-tela" viewBox="0 0 20 20"><path d="M2 3.500h16v10H2zM7 17h6M10 13.500V17"/></symbol>
+  <symbol id="i-direito" viewBox="0 0 20 20"><path d="M5 8a5 5 0 0 1 10 0v4.500a5 5 0 0 1-10 0zM10 3v6M10 9h5"/><path d="M10.800 4.300a4 4 0 0 1 3.400 3.900h-3.400z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-segurar" viewBox="0 0 20 20"><path d="M10 2.500v15M2.500 10h15M8 4.500l2-2 2 2M8 15.500l2 2 2-2M4.500 8l-2 2 2 2M15.500 8l2 2-2 2"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 20 20"><path d="M2 3.500h16v13H2zM5 7.500l3 2.500-3 2.500M10 13h4.500"/></symbol>
+  <symbol id="i-arquivos" viewBox="0 0 20 20"><path d="M2 16.500v-13h6l2 2.500h8v10.500z"/></symbol>
+  <symbol id="i-opcoes" viewBox="0 0 20 20"><path d="M3 6h7M14 6h3M3 14h3M10 14h7M10 3.800h4v4.400h-4zM6 11.800h4v4.400H6z"/></symbol>
+  <symbol id="i-cheia" viewBox="0 0 20 20"><path d="M3 7.500V3h4.500M12.500 3H17v4.500M17 12.500V17h-4.500M7.500 17H3v-4.500"/></symbol>
+  <symbol id="i-sair" viewBox="0 0 20 20"><path d="M10 2.500v7M6 5a7 7 0 1 0 8 0"/></symbol>
+</svg>
+
+<form id="entrada" autocomplete="on">
+  <h1>Meu Desk</h1>
+  <label for="senha">Senha</label>
+  <input id="senha" class="campo" type="password" autocomplete="current-password" required>
+  <label id="l-lembrar" hidden><input id="lembrar" type="checkbox"> Lembrar a senha neste celular</label>
+  <button class="bt bt-principal">Conectar</button>
+  <p id="erro" role="alert"></p>
+</form>
+
+<main id="palco" hidden>
+  <canvas id="tela"></canvas>
+  <svg id="cursor" viewBox="0 0 14 21" aria-hidden="true"><path d="M1 1v16l4-3.6 2.600 6 2.700-1.200-2.600-5.800H13z" fill="#fff" stroke="#000" stroke-width="1.200" stroke-linejoin="round"/></svg>
+  <textarea id="teclado" aria-label="Teclado" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></textarea>
+</main>
+
+<div id="aviso" role="status" hidden></div>
+
+<nav id="barra" class="so-pc" hidden>
+  <button id="alca" class="bt" title="Mostrar ou esconder a barra" aria-label="Mostrar ou esconder a barra" aria-expanded="true"><svg class="ic"><use href="#i-menu"/></svg></button>
+  <div id="itens">
+    <span id="telas" role="group" aria-label="Telas"></span>
+    <button class="bt so-navegador" data-acao="cheia"><svg class="ic"><use href="#i-cheia"/></svg>Tela cheia</button>
+    <button class="bt" data-acao="teclado"><svg class="ic"><use href="#i-teclado"/></svg>Teclado</button>
+    <button class="bt" data-acao="atalhos"><svg class="ic"><use href="#i-atalhos"/></svg>Atalhos</button>
+    <button class="bt" data-painel="terminal"><svg class="ic"><use href="#i-terminal"/></svg>Terminal</button>
+    <button class="bt" data-painel="arquivos"><svg class="ic"><use href="#i-arquivos"/></svg>Arquivos</button>
+    <button class="bt" data-painel="opcoes"><svg class="ic"><use href="#i-opcoes"/></svg>Opções</button>
+    <button class="bt bt-perigo" data-acao="sair"><svg class="ic"><use href="#i-sair"/></svg>Sair</button>
+  </div>
+</nav>
+<output id="medidor" hidden></output>
+
+<div id="veu" hidden></div>
+<div id="disco" role="group" aria-label="Menu" hidden></div>
+<button id="hub" class="solto" aria-label="Menu" aria-expanded="false" hidden><svg class="ic"><use href="#i-menu"/></svg></button>
+
+<div id="dock" hidden>
+  <div id="teclas" hidden>
+    <button class="tecla" data-acao="atalhos" aria-label="Teclado de atalhos"><svg class="ic"><use href="#i-atalhos"/></svg></button>
+    <button class="tecla" data-mod="ControlLeft">Ctrl</button><button class="tecla" data-mod="AltLeft">Alt</button>
+    <button class="tecla" data-mod="ShiftLeft">Shift</button><button class="tecla" data-mod="MetaLeft">Win</button>
+    <button class="tecla" data-tecla="Escape">Esc</button><button class="tecla" data-tecla="Tab">Tab</button>
+    <button class="tecla" data-tecla="ArrowLeft" aria-label="Esquerda">←</button><button class="tecla" data-tecla="ArrowUp" aria-label="Cima">↑</button>
+    <button class="tecla" data-tecla="ArrowDown" aria-label="Baixo">↓</button><button class="tecla" data-tecla="ArrowRight" aria-label="Direita">→</button>
+    <button class="tecla" data-tecla="Delete">Del</button><button class="tecla" data-tecla="Home">Home</button><button class="tecla" data-tecla="End">End</button>
+    <button class="tecla" data-tecla="PageUp">PgUp</button><button class="tecla" data-tecla="PageDown">PgDn</button>
+    <button class="tecla" data-tecla="F1">F1</button><button class="tecla" data-tecla="F2">F2</button><button class="tecla" data-tecla="F3">F3</button>
+    <button class="tecla" data-tecla="F4">F4</button><button class="tecla" data-tecla="F5">F5</button><button class="tecla" data-tecla="F6">F6</button>
+    <button class="tecla" data-tecla="F7">F7</button><button class="tecla" data-tecla="F8">F8</button><button class="tecla" data-tecla="F9">F9</button>
+    <button class="tecla" data-tecla="F10">F10</button><button class="tecla" data-tecla="F11">F11</button><button class="tecla" data-tecla="F12">F12</button>
+  </div>
+  <section id="teclado-tela" aria-label="Teclado normal" hidden>
+    <header><h2>Teclado</h2>
+      <button class="bt" data-acao="atalhos"><svg class="ic"><use href="#i-atalhos"/></svg>Atalhos</button>
+      <button class="bt" data-acao="teclado">Fechar</button></header>
+    <div id="fileiras"></div>
+  </section>
+  <section id="atalhos" aria-label="Teclado de atalhos" hidden>
+    <header><h2>Atalhos</h2>
+      <button class="bt" data-acao="teclado"><svg class="ic"><use href="#i-teclado"/></svg>Teclado normal</button>
+      <button class="bt" data-acao="atalhos">Fechar</button></header>
+    <div id="lista-atalhos"></div>
+  </section>
+</div>
+
+<section id="terminal" class="painel" hidden>
+  <header><h2>Terminal</h2>
+    <select id="shell" class="campo" aria-label="Shell"><option value="powershell">PowerShell</option><option value="cmd">CMD</option></select>
+    <button id="novo-terminal" class="bt">Reiniciar</button><button class="bt" data-fechar>Fechar</button></header>
+  <div id="xterm"></div>
+</section>
+
+<section id="arquivos" class="painel" hidden>
+  <header><h2>Arquivos</h2><button id="enviar" class="bt">Enviar para o PC</button><button class="bt" data-fechar>Fechar</button></header>
+  <input id="escolher" type="file" multiple hidden>
+  <p id="pasta"></p>
+  <ul id="lista"></ul>
+</section>
+
+<section id="opcoes" class="painel estreito" hidden>
+  <header><h2>Opções</h2><button class="bt" data-fechar>Fechar</button></header>
+  <label>Imagem <select id="perfil" class="campo"></select></label>
+  <label>Zoom <select id="zoom" class="campo"><option value="cheia">Preencher a janela</option><option value="1">Manter proporção</option><option value="real">Tamanho real</option><option value="1.5">150%</option><option value="2">200%</option><option value="3">300%</option></select></label>
+  <label class="so-toque">Velocidade do cursor <input id="veloz" type="range" min="0.5" max="4" step="0.1"></label>
+  <label><input id="som" type="checkbox"> Ouvir o som do PC</label>
+  <label><input id="sover" type="checkbox"> Só visualizar</label>
+  <label><input id="clip" type="checkbox"> Sincronizar texto copiado</label>
+  <label><input id="fisico" type="checkbox"> Teclado por posição (jogos)</label>
+  <label class="so-pc"><input id="jogo" type="checkbox"> Prender o mouse (jogos)</label>
+  <div class="grade"><button id="foto" class="bt">Salvar imagem</button><button id="gravar" class="bt" aria-pressed="false">Gravar vídeo</button>
+    <button class="bt so-toque so-navegador" data-acao="cheia">Tela cheia</button><button class="bt bt-perigo so-toque" data-acao="sair">Sair</button></div>
+  <p id="conexao"></p>
+  <p id="dispositivos"></p>
+</section>
+
+<script src="vendor/xterm.js"></script>
+<script src="vendor/addon-fit.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

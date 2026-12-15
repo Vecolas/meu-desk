@@ -1,0 +1,50 @@
+# Ajustes do Meu Desk. Edite e reinicie o host.
+
+[servidor]
+# O host so escuta nesta maquina; quem publica para os seus aparelhos e o Tailscale.
+porta = 8765
+porta_https = 8443
+# A senha e pedida sempre que o app abre. Isto so limpa acessos abandonados.
+horas_ociosas = 12
+# Impede o PC de dormir enquanto o host roda (dormindo, ele fica inacessivel).
+impedir_suspensao = true
+
+[video]
+perfil_inicial = "rapido"
+# Quadros repetidos depois que a tela para, para a imagem terminar de ficar nitida.
+quadros_de_refino = 6
+mbps_minimo = 0.6
+# Atraso de fila na rede (ms) a partir do qual a qualidade cai.
+fila_maxima_ms = 45
+
+# altura = 0 significa resolucao original do monitor.
+[video.perfis.economia]
+nome = "Economia (540p)"
+altura = 540
+fps = 30
+mbps = 1.2
+
+[video.perfis.rapido]
+nome = "Rápido (720p)"
+altura = 720
+fps = 60
+mbps = 5.0
+
+[video.perfis.equilibrado]
+nome = "Equilibrado (900p)"
+altura = 900
+fps = 60
+mbps = 9.0
+
+[video.perfis.nitido]
+nome = "Nítido (original)"
+altura = 0
+fps = 60
+mbps = 18.0
+
+[audio]
+kbps = 96
+
+[arquivos]
+# Vazio = pasta Downloads\MeuDesk do usuario.
+destino = ""

@@ -1,0 +1,71 @@
+/* Sistema visual do Meu Desk: tokens e botoes. Nenhuma outra folha define cor, raio ou altura.
+
+   Referencia: console de equipamento (KVM, mesa de operacao), nao site de produto.
+   - Grafite neutro. A cor fica para a tela remota, que e o conteudo.
+   - Ambar (--sinal) significa UMA coisa: esta ligado. Nunca decora nem destaca acao.
+   - Cantos quase retos, borda de 1px, sem sombra colorida, brilho, degrade ou pilula.
+   - A acao principal se destaca por contraste (claro sobre escuro), nao por cor.
+
+   Botoes
+     .bt              padrao
+     .bt-principal    a unica acao que conclui a tela (no maximo uma por tela)
+     .bt-perigo       encerra ou descarta
+     .bt-quieto       sem moldura, para cabecalho e lista
+     .tecla           tecla: combinacao em cima, o que faz embaixo
+   Estado ligado: aria-pressed="true", em qualquer um deles. */
+
+:root {
+  color-scheme: dark;
+  --fundo: #151617;
+  --sup-1: #212325;
+  --sup-2: #2b2e31;
+  --sup-3: #383c40;
+  --linha: #474b50;
+  --texto: #ecedee;
+  --fraco: #a8acb1;
+  --claro: #e3e4e6;
+  --sobre-claro: #17181a;
+  --sinal: #e3a233;
+  --perigo: #e58a7f;
+
+  --raio: 3px;
+  --alvo: 34px;          /* altura de botao com mouse */
+  --passo: 4px;          /* todo espaco e multiplo disto */
+  --fonte: "Segoe UI", Roboto, system-ui, sans-serif;
+  --mono: Consolas, "Roboto Mono", monospace;
+}
+body.toque { --alvo: 44px; }
+
+.bt, .tecla {
+  display: inline-flex; align-items: center; justify-content: center; gap: calc(var(--passo) * 2);
+  min-height: var(--alvo); padding: 0 calc(var(--passo) * 3);
+  background: var(--sup-2); color: var(--texto); border: 1px solid var(--linha); border-radius: var(--raio);
+  font: 600 13px/1.2 var(--fonte); white-space: nowrap; cursor: pointer; position: relative;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) { .bt:hover, .tecla:hover { background: var(--sup-3); } }
+.bt:active, .tecla:active { background: var(--fundo); }
+.bt:disabled { color: var(--fraco); background: var(--sup-1); cursor: default; }
+:focus-visible { outline: 2px solid var(--claro); outline-offset: 1px; }
+
+/* Ligado: filete ambar embaixo, como o indicador de uma chave de painel. */
+.bt[aria-pressed="true"]::after, .tecla[aria-pressed="true"]::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--sinal);
+}
+.bt[aria-pressed="true"], .tecla[aria-pressed="true"] { background: var(--sup-3); border-color: var(--fraco); }
+
+.bt-principal { background: var(--claro); border-color: var(--claro); color: var(--sobre-claro); }
+@media (hover: hover) { .bt-principal:hover { background: #fff; } }
+.bt-principal:active { background: var(--fraco); }
+.bt-perigo { color: var(--perigo); }
+.bt-quieto { background: none; border-color: transparent; }
+
+.tecla { flex-direction: column; gap: 2px; min-height: 46px; padding: var(--passo); font-size: 14px; }
+.tecla small { font-size: 11px; font-weight: 400; color: var(--fraco); }
+
+.ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: square; stroke-linejoin: miter; }
+
+.campo { min-height: var(--alvo); padding: 0 calc(var(--passo) * 2.5); background: var(--fundo); color: var(--texto);
+  border: 1px solid var(--linha); border-radius: var(--raio); font: 400 14px/1.2 var(--fonte); }
+input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--sinal); }
+input[type="range"] { accent-color: var(--claro); }

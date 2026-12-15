@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+node_modules/
+*.parcial
+apps/windows/saida/
+apps/windows/endereco.json
+apps/windows/recursos/tailscale.msi*
+apps/windows/recursos/icone.png
+apps/android/saida/
+.ferramentas/
+# Endereco do PC de quem monta os apps, chaves e segredos: nunca vao para o repositorio.
+apps/endereco.json
+segredo.json
+*.p12
+*.senha
+*.log
+.env*

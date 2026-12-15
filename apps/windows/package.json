@@ -1,0 +1,49 @@
+{
+  "name": "meu-desk",
+  "productName": "Meu Desk",
+  "version": "1.0.0",
+  "description": "Controle remoto pessoal",
+  "author": "Meu Desk",
+  "private": true,
+  "main": "principal.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "node montar.js"
+  },
+  "build": {
+    "appId": "pessoal.meudesk",
+    "files": [
+      "principal.js",
+      "ponte.js",
+      "inicio.html",
+      "inicio.js",
+      "endereco.json"
+    ],
+    "directories": {
+      "buildResources": "recursos",
+      "output": "saida"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "recursos/icone.png",
+      "artifactName": "MeuDesk-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": true,
+      "include": "recursos/instalador.nsh",
+      "shortcutName": "Meu Desk"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}
