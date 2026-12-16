@@ -7,7 +7,8 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.ContentValues;
 import android.content.Intent;
-import android.graphics.Color;
+import android.content.res.ColorStateList;
+import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
@@ -72,7 +73,7 @@ public class Principal extends Activity {
         getWindow().getAttributes().layoutInDisplayCutoutMode =
                 WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
         raiz = new FrameLayout(this);
-        raiz.setBackgroundColor(Color.parseColor("#0e1116"));
+        raiz.setBackgroundColor(getColor(R.color.fundo));
         raiz.setOnApplyWindowInsetsListener((v, i) -> {
             float px = i.getInsets(WindowInsets.Type.ime()).bottom / getResources().getDisplayMetrics().density;
             if (web != null) web.evaluateJavascript("window.tecladoDoApp && tecladoDoApp(" + px + ")", null);
@@ -113,19 +114,28 @@ public class Principal extends Activity {
         inicio.setOrientation(LinearLayout.VERTICAL);
         TextView titulo = new TextView(this);
         titulo.setText("Meu Desk");
-        titulo.setTextSize(26);
-        titulo.setTextColor(Color.WHITE);
+        titulo.setTextSize(32);
+        titulo.setTypeface(Typeface.SERIF);
+        titulo.setTextColor(getColor(R.color.texto));
         campo = new EditText(this);
         campo.setHint("Endereço do PC");
         campo.setSingleLine();
+        campo.setTextColor(getColor(R.color.texto));
+        campo.setHintTextColor(getColor(R.color.texto_fraco));
+        campo.setBackgroundTintList(ColorStateList.valueOf(getColor(R.color.destaque)));
         campo.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         campo.setText(getPreferences(MODE_PRIVATE).getString("endereco", getString(R.string.endereco)));
         conectar = new Button(this);
         conectar.setText("Conectar");
+        conectar.setTextColor(getColor(R.color.texto));
+        conectar.setBackgroundTintList(ColorStateList.valueOf(getColor(R.color.acao)));
         conectar.setOnClickListener(v -> tentar());
         mensagem = new TextView(this);
         mensagem.setTextSize(15);
+        mensagem.setTextColor(getColor(R.color.texto));
         ajuda = new Button(this);
+        ajuda.setTextColor(getColor(R.color.texto));
+        ajuda.setBackgroundTintList(ColorStateList.valueOf(getColor(R.color.linha)));
         for (View v : new View[]{titulo, campo, conectar, mensagem, ajuda}) {
             LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
             p.topMargin = dp(10);
@@ -253,7 +263,7 @@ public class Principal extends Activity {
         if (web != null) return;
         origem = o;
         web = new WebView(this);
-        web.setBackgroundColor(Color.parseColor("#0e1116"));
+        web.setBackgroundColor(getColor(R.color.fundo));
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);

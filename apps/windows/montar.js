@@ -6,11 +6,16 @@ const path = require('path');
 const aqui = __dirname, msi = path.join(aqui, 'recursos', 'tailscale.msi');
 
 async function main() {
+  // O visual tem uma fonte so: a tela inicial usa a mesma folha e a mesma letra do cliente web.
+  const web = path.join(aqui, '..', '..', 'web');
+  fs.copyFileSync(path.join(web, 'sistema.css'), path.join(aqui, 'sistema.css'));
+  fs.cpSync(path.join(web, 'fontes'), path.join(aqui, 'fontes'), { recursive: true });
   // Sem o arquivo, o app sai generico e pede o endereco na primeira abertura.
   const fabrica = path.join(aqui, '..', 'endereco.json');
   const dados = fs.existsSync(fabrica) ? fs.readFileSync(fabrica, 'utf8') : '{ "endereco": "" }';
   fs.writeFileSync(path.join(aqui, 'endereco.json'), dados);
-  fs.copyFileSync(path.join(aqui, '..', '..', 'web', 'icone-512.png'), path.join(aqui, 'recursos', 'icone.png'));
+  fs.copyFileSync(path.join(web, 'icone-512.png'), path.join(aqui, 'recursos', 'icone.png'));
+  if (process.argv.includes('--so-copiar')) return;
   const base = 'https://pkgs.tailscale.com/stable/';
   const nome = (await (await fetch(base + '?mode=json')).json()).MSIs.amd64;
   const marca = msi + '.versao';

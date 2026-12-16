@@ -1,71 +1,108 @@
-/* Sistema visual do Meu Desk: tokens e botoes. Nenhuma outra folha define cor, raio ou altura.
+/* Sistema visual do Meu Desk: tokens, marca e botoes. A regra esta em DESIGN-SYSTEM.md; nenhuma outra folha
+   define cor ou raio. Os apps de Windows e Android leem os tokens DAQUI ao serem montados.
 
-   Referencia: console de equipamento (KVM, mesa de operacao), nao site de produto.
-   - Grafite neutro. A cor fica para a tela remota, que e o conteudo.
-   - Ambar (--sinal) significa UMA coisa: esta ligado. Nunca decora nem destaca acao.
-   - Cantos quase retos, borda de 1px, sem sombra colorida, brilho, degrade ou pilula.
-   - A acao principal se destaca por contraste (claro sobre escuro), nao por cor.
+   - Roxo (--acao) conclui a tela: no maximo um .bt-principal por tela.
+   - Dourado (--destaque) significa marca ou "esta ligado". Nunca e botao de acao.
+   - Degrade so na tela de entrada; dentro do sistema, superficie lisa.
 
-   Botoes
-     .bt              padrao
-     .bt-principal    a unica acao que conclui a tela (no maximo uma por tela)
-     .bt-perigo       encerra ou descarta
-     .bt-quieto       sem moldura, para cabecalho e lista
-     .tecla           tecla: combinacao em cima, o que faz embaixo
-   Estado ligado: aria-pressed="true", em qualquer um deles. */
+   Botoes: .bt (padrao)  .bt-principal  .bt-perigo (encerra ou descarta)  .bt-quieto (sem moldura)  .tecla
+   Estado ligado: aria-pressed="true", em qualquer um deles.
+   Tema: data-tema="escuro" na pagina; um cartao claro dentro dela leva data-tema="claro". */
+
+@font-face { font-family: "Cormorant Garamond"; font-weight: 600; font-display: swap;
+  src: url("fontes/cormorant-garamond-latin-600-normal.woff2") format("woff2"); }
 
 :root {
-  color-scheme: dark;
-  --fundo: #151617;
-  --sup-1: #212325;
-  --sup-2: #2b2e31;
-  --sup-3: #383c40;
-  --linha: #474b50;
-  --texto: #ecedee;
-  --fraco: #a8acb1;
-  --claro: #e3e4e6;
-  --sobre-claro: #17181a;
-  --sinal: #e3a233;
-  --perigo: #e58a7f;
-
-  --raio: 3px;
-  --alvo: 34px;          /* altura de botao com mouse */
-  --passo: 4px;          /* todo espaco e multiplo disto */
-  --fonte: "Segoe UI", Roboto, system-ui, sans-serif;
+  --marca-escura: #2b1b47;  --marca-escura-2: #3a2760;
+  --creme: #f7f2ea;
+  --fonte-titulo: "Cormorant Garamond", Georgia, serif;
+  --fonte-texto: Inter, "Segoe UI", Roboto, system-ui, sans-serif;
   --mono: Consolas, "Roboto Mono", monospace;
+
+  --passo: 4px;          /* todo espaco e multiplo disto */
+  --raio-p: 9px;  --raio-m: 13px;  --raio-g: 18px;  --raio-xg: 22px;
+  --sombra-alta: 0 30px 80px rgb(17 8 34 / .5);
+  --alvo: 34px;          /* altura de botao com mouse */
 }
+/* Pela classe, e nao por pointer: coarse: notebook com tela de toque usado com mouse continua compacto. */
 body.toque { --alvo: 44px; }
 
+:root, [data-tema="claro"] {
+  color-scheme: light;
+  --acao: #7547c0;  --acao-forte: #5f36a3;  --acao-suave: #f1ebfa;
+  --destaque: #dcb67a;
+  --fundo: #f1eff5;  --sup-1: #ffffff;  --sup-2: #ffffff;  --sup-3: #f1eff5;
+  --linha: #e8e4ee;  --linha-campo: #d9d2e5;
+  --texto: #2e2342;  --texto-fraco: #6f6483;
+  --perigo: #b0483f;
+  --foco: var(--acao);
+}
+[data-tema="escuro"] {
+  color-scheme: dark;
+  --acao: #7547c0;  --acao-forte: #8558cf;  --acao-suave: #3a2760;
+  --destaque: #dcb67a;
+  --fundo: #1a1129;  --sup-1: #2b1b47;  --sup-2: #3a2760;  --sup-3: #4b3579;
+  --linha: #5d4a85;  --linha-campo: #5d4a85;
+  --texto: #f7f2ea;  --texto-fraco: #b9adcd;
+  --perigo: #f0a49c;
+  --foco: var(--destaque); /* o roxo da acao some sobre o fundo escuro */
+}
+
+/* ---- marca e tela de entrada (a pagina web e a tela inicial do app Windows) */
+.institucional { background:
+  radial-gradient(1100px 600px at 12% -10%, rgb(220 182 122 / .16), transparent 60%),
+  radial-gradient(900px 700px at 110% 110%, rgb(133 88 207 / .3), transparent 60%),
+  linear-gradient(160deg, #2b1b47 0%, #332154 48%, #1a1129 100%); }
+.marca { display: flex; align-items: center; justify-content: center; gap: calc(var(--passo) * 3.5); margin: 0 0 calc(var(--passo) * 6);
+  color: var(--creme); font: 600 26px/1 var(--fonte-titulo); }
+.selo { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 30px;
+  border: 1.5px solid rgb(220 182 122 / .75); box-shadow: inset 0 0 0 4px rgb(220 182 122 / .12); }
+/* A margem negativa desconta o espaco depois da ultima letra, para o centro ficar exato. */
+.palavra { display: grid; justify-items: center; gap: 6px; letter-spacing: 6px; }
+.palavra > * { margin-right: -6px; }
+.palavra small { font: 700 10px/1 var(--fonte-texto); letter-spacing: 3.2px; margin-right: -3.2px; color: var(--destaque); }
+.cartao-entrada { background: var(--creme); color: var(--texto); border-radius: var(--raio-xg); box-shadow: var(--sombra-alta);
+  padding: calc(var(--passo) * 6); display: grid; gap: calc(var(--passo) * 2.5); }
+.cartao-entrada .campo, .cartao-entrada .bt { min-height: 50px; font-size: 16px; border-radius: var(--raio-m); }
+.cartao-entrada .campo { width: 100%; padding: 0 calc(var(--passo) * 3.5); background: #fff; }
+.cartao-entrada label { font: 600 13px/1.3 var(--fonte-texto); color: var(--texto-fraco); }
+.cartao-entrada p { margin: 0; min-height: 1.4em; }
+
+/* ---- botoes */
 .bt, .tecla {
   display: inline-flex; align-items: center; justify-content: center; gap: calc(var(--passo) * 2);
   min-height: var(--alvo); padding: 0 calc(var(--passo) * 3);
-  background: var(--sup-2); color: var(--texto); border: 1px solid var(--linha); border-radius: var(--raio);
-  font: 600 13px/1.2 var(--fonte); white-space: nowrap; cursor: pointer; position: relative;
+  background: var(--sup-2); color: var(--texto); border: 1px solid var(--linha); border-radius: var(--raio-p);
+  font: 700 13px/1.2 var(--fonte-texto); white-space: nowrap; cursor: pointer; position: relative; overflow: hidden;
   touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
 }
 @media (hover: hover) { .bt:hover, .tecla:hover { background: var(--sup-3); } }
-.bt:active, .tecla:active { background: var(--fundo); }
-.bt:disabled { color: var(--fraco); background: var(--sup-1); cursor: default; }
-:focus-visible { outline: 2px solid var(--claro); outline-offset: 1px; }
+.bt:active, .tecla:active { background: var(--sup-3); transform: translateY(1px); }
+.bt:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
 
-/* Ligado: filete ambar embaixo, como o indicador de uma chave de painel. */
+/* Ligado: filete dourado embaixo. */
 .bt[aria-pressed="true"]::after, .tecla[aria-pressed="true"]::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--sinal);
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--destaque);
 }
-.bt[aria-pressed="true"], .tecla[aria-pressed="true"] { background: var(--sup-3); border-color: var(--fraco); }
+.bt[aria-pressed="true"], .tecla[aria-pressed="true"] { background: var(--sup-3); }
 
-.bt-principal { background: var(--claro); border-color: var(--claro); color: var(--sobre-claro); }
-@media (hover: hover) { .bt-principal:hover { background: #fff; } }
-.bt-principal:active { background: var(--fraco); }
+.bt-principal { background: var(--acao); border-color: var(--acao); color: #fff; }
+@media (hover: hover) { .bt-principal:hover { background: var(--acao-forte); } }
+.bt-principal:active { background: var(--acao-forte); }
 .bt-perigo { color: var(--perigo); }
 .bt-quieto { background: none; border-color: transparent; }
 
 .tecla { flex-direction: column; gap: 2px; min-height: 46px; padding: var(--passo); font-size: 14px; }
-.tecla small { font-size: 11px; font-weight: 400; color: var(--fraco); }
+.tecla small { font-size: 11px; font-weight: 400; color: var(--texto-fraco); }
 
-.ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: square; stroke-linejoin: miter; }
+.ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
+/* ---- campos */
 .campo { min-height: var(--alvo); padding: 0 calc(var(--passo) * 2.5); background: var(--fundo); color: var(--texto);
-  border: 1px solid var(--linha); border-radius: var(--raio); font: 400 14px/1.2 var(--fonte); }
-input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--sinal); }
-input[type="range"] { accent-color: var(--claro); }
+  border: 1px solid var(--linha-campo); border-radius: var(--raio-p); font: 400 14px/1.2 var(--fonte-texto); }
+.campo:focus-visible { outline: none; border-color: var(--foco); box-shadow: 0 0 0 4px color-mix(in srgb, var(--foco) 18%, transparent); }
+body.toque .campo { font-size: 16px; } /* abaixo disso o celular da zoom ao focar */
+input[type="checkbox"] { width: 18px; height: 18px; flex: none; accent-color: var(--destaque); }
+[data-tema="claro"] input[type="checkbox"] { accent-color: var(--acao); } /* dourado sobre creme quase nao se ve */
+input[type="range"] { accent-color: var(--destaque); }

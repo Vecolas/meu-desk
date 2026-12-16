@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="escuro">
 <head>
 <meta charset="utf-8">
 <title>Meu Desk</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-visual">
-<meta name="theme-color" content="#151617">
+<meta name="theme-color" content="#1a1129">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icone-192.png">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icone-192.png">
 <link rel="stylesheet" href="vendor/xterm.css">
 <link rel="stylesheet" href="sistema.css">
@@ -29,13 +29,15 @@
   <symbol id="i-sair" viewBox="0 0 20 20"><path d="M10 2.500v7M6 5a7 7 0 1 0 8 0"/></symbol>
 </svg>
 
-<form id="entrada" autocomplete="on">
-  <h1>Meu Desk</h1>
+<form id="entrada" class="institucional" autocomplete="on"><div>
+  <h1 class="marca" aria-label="Meu Desk"><span class="selo" aria-hidden="true">M</span><span class="palavra" aria-hidden="true"><span>MEU</span><small>DESK</small></span></h1>
+  <div class="cartao-entrada" data-tema="claro">
   <label for="senha">Senha</label>
   <input id="senha" class="campo" type="password" autocomplete="current-password" required>
   <label id="l-lembrar" hidden><input id="lembrar" type="checkbox"> Lembrar a senha neste celular</label>
   <button class="bt bt-principal">Conectar</button>
   <p id="erro" role="alert"></p>
+  </div></div>
 </form>
 
 <main id="palco" hidden>

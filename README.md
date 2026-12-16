@@ -18,12 +18,12 @@ A conexão passa pela sua rede privada do [Tailscale](https://tailscale.com), ci
 
 ## Instalar (uma vez)
 
-1. No PC que será controlado, baixe este repositório, abra o PowerShell na pasta dele e rode:
+1. No PC que será controlado, baixe e extraia o `MeuDesk-host.zip` das [versões](../../releases/latest), abra o PowerShell na pasta dele e rode:
    `powershell -ExecutionPolicy Bypass -File .\instalar.ps1`
 2. Aceite o pedido de administrador e crie a senha. No fim aparece o endereço.
-3. No outro aparelho, abra o endereço no Chrome ou Edge, ou [monte](#montar-os-apps) e instale o app:
-   - **Windows:** `apps\windows\saida\MeuDesk-Setup.exe`. Já instala o Tailscale se faltar.
-   - **Android 11 ou mais novo:** `apps\android\saida\MeuDesk.apk`. Se faltar o Tailscale, o app leva à Play Store.
+3. No outro aparelho, abra o endereço no Chrome ou Edge, ou baixe o app das [versões](../../releases/latest):
+   - **Windows:** `MeuDesk-Setup.exe`. Já instala o Tailscale se faltar.
+   - **Android 11 ou mais novo:** `MeuDesk.apk`. Se faltar o Tailscale, o app leva à Play Store.
 4. Entre no Tailscale **com a mesma conta** do PC, abra o Meu Desk e digite o endereço.
 
 A senha é pedida sempre que o app abre e não é pedida de novo até fechar.
@@ -75,7 +75,10 @@ Para o app já vir com o seu endereço, copie `apps/endereco.exemplo.json` para 
 (o Git ignora esse arquivo). Sem ele, o app pergunta na primeira abertura.
 
 A interface vem do host, então mudar algo em
-`web/` não exige remontar: basta fechar e abrir o app. Cores e botões ficam em `web/sistema.css`.
+`web/` não exige remontar: basta fechar e abrir o app. Cores e botões ficam em
+`web/sistema.css`, com as regras em [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
+
+Os apps montados saem em `apps/windows/saida` e `apps/android/saida`.
 
 - Windows: em `apps/windows`, `npm install` e `npm run dist`
 - Android: `node apps/android/montar.mjs`. Guarde `%LOCALAPPDATA%\MeuDesk\android.p12` e `android.senha`: sem eles
@@ -101,6 +104,7 @@ A interface vem do host, então mudar algo em
 | Comando | Prova | Não prova |
 |---|---|---|
 | `uv run python -m unittest testes.teste_unitario` | Senha, bloqueio e nomes de arquivo | Rede, vídeo, Windows |
+| `uv run python -m unittest testes.teste_visual` | Contrastes, e tokens iguais no código, no documento e nos apps | A aparência na tela |
 | `uv run python -m unittest testes.teste_bloqueio` | A troca entre host e ajudante quando o PC bloqueia, com bloqueio simulado | A tela de bloqueio real: bloqueie o PC e teste |
 | `uv run python -m testes.teste_injecao` | O Windows aceita mouse e teclado injetados (pega o foco por 2 s) | Navegador |
 | `python -m testes.servidor_de_teste` | Serve para testar o cliente sem mexer no PC | Injeção real |

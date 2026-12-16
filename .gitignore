@@ -15,3 +15,6 @@ segredo.json
 *.senha
 *.log
 .env*
+# Copiados de web/ ao montar o app Windows.
+apps/windows/sistema.css
+apps/windows/fontes/

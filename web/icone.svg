@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Fundo sangrando ate a borda: serve de icone "maskable". A letra e o M da Cormorant Garamond (OFL) em curvas. -->
+  <rect width="512" height="512" fill="#2b1b47"/>
+  <rect x="66" y="66" width="380" height="380" rx="84" fill="none" stroke="#dcb67a" stroke-width="10"/>
+  <g fill="none" stroke="#f7f2ea" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="128" y="142" width="256" height="184" rx="20"/><path d="M256 326v44M204 372h104"/>
+  </g>
+  <path transform="translate(167 291) scale(.208 -.208)" fill="#f7f2ea" stroke="#f7f2ea" stroke-width="10" d="M118 121 128 602 155 600 144 121Q143 68 164 40Q186 12 229 12Q232 12 232 6Q232 0 229 0Q207 0 184 1Q161 2 132 2Q102 2 78 1Q53 0 31 0Q28 0 28 6Q28 12 31 12Q72 12 94 40Q117 68 118 121ZM826 12Q828 12 828 6Q828 0 826 0Q800 0 768 1Q736 2 701 2Q666 2 636 1Q605 0 580 0Q578 0 578 6Q578 12 580 12Q628 12 642 25Q656 38 653 81L632 538L676 607L420 7Q419 3 412 3Q405 3 403 7L132 542Q96 613 38 613Q35 613 35 619Q35 625 38 625Q57 625 78 624Q100 623 115 623Q137 623 154 624Q172 625 182 625Q196 625 204 616Q211 606 228 573L453 132L410 56L647 600Q653 613 660 619Q667 625 677 625Q686 625 696 624Q707 623 722 623Q752 623 773 624Q794 625 814 625Q817 625 817 619Q817 613 814 613Q768 613 746 596Q724 579 726 538L748 81Q750 52 756 37Q761 22 778 17Q794 12 826 12Z"/>
+</svg>

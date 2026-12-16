@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url)), raiz = path.join(aqui, '..', '..');
 const cofre = path.join(raiz, '.ferramentas'), obra = path.join(aqui, 'saida', 'obra'), saida = path.join(aqui, 'saida', 'MeuDesk.apk');
-const VERSAO = { codigo: '1', nome: '1.0.0' };
+const VERSAO = { codigo: '2', nome: '1.1.0' };
 const GOOGLE = 'https://dl.google.com/android/repository/';
 const PACOTES = {
   jdk: ['https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.zip',
@@ -53,7 +53,20 @@ const endereco = fs.existsSync(fabrica) ? JSON.parse(fs.readFileSync(fabrica, 'u
 if (endereco && !/^https:\/\/[\w.:-]+$/.test(endereco)) throw new Error('apps/endereco.json precisa de um endereco https simples');
 fs.writeFileSync(path.join(obra, 'res/values/textos.xml'),
   `<?xml version="1.0" encoding="utf-8"?><resources><string name="app">Meu Desk</string><string name="endereco" translatable="false">${endereco}</string></resources>`);
-fs.copyFileSync(path.join(raiz, 'web', 'icone-192.png'), path.join(obra, 'res/mipmap-xxhdpi/icone.png'));
+// Cores da tela inicial: as mesmas do tema escuro do cliente web, lidas da folha dele.
+const folha = fs.readFileSync(path.join(raiz, 'web', 'sistema.css'), 'utf8'), escuro = folha.slice(folha.indexOf('[data-tema="escuro"] {'));
+const cores = ['fundo', 'sup-1', 'linha', 'texto', 'texto-fraco', 'acao', 'destaque'].map(n => {
+  const cor = escuro.match(new RegExp(`--${n}: (#[0-9a-f]{6});`))?.[1];
+  if (!cor) throw new Error('web/sistema.css sem o token --' + n + ' no tema escuro');
+  return `<color name="${n.replace('-', '_')}">${cor}</color>`;
+});
+fs.writeFileSync(path.join(obra, 'res/values/cores.xml'), `<?xml version="1.0" encoding="utf-8"?><resources>${cores.join('')}</resources>`);
+fs.copyFileSync(path.join(raiz, 'web', 'icone-512.png'), path.join(obra, 'res/mipmap-xxhdpi/icone_frente.png'));
+// Icone adaptativo: sem ele o Android encolhe a imagem dentro de um circulo branco.
+fs.mkdirSync(path.join(obra, 'res/mipmap-anydpi-v26'), { recursive: true });
+fs.writeFileSync(path.join(obra, 'res/mipmap-anydpi-v26/icone.xml'), `<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/sup_1"/>
+<foreground><inset android:drawable="@mipmap/icone_frente" android:inset="17%"/></foreground></adaptive-icon>`);
 
 const bruto = path.join(obra, 'bruto.apk'), recursos = path.join(obra, 'res.zip');
 rodar(path.join(bt, 'aapt2.exe'), ['compile', '--dir', path.join(obra, 'res'), '-o', recursos]);

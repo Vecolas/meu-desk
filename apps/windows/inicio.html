@@ -1,31 +1,27 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="escuro">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
 <title>Meu Desk</title>
+<link rel="stylesheet" href="sistema.css">
 <style>
-  :root { color-scheme: dark; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0e1116; color: #e8ecf2; font: 15px/1.4 "Segoe UI", system-ui, sans-serif; }
-  form { display: grid; gap: 10px; width: min(380px, calc(100vw - 32px)); }
-  h1 { margin: 0 0 12px; font-size: 26px; }
-  label { color: #a3aebd; }
-  input, button { font: inherit; color: inherit; border-radius: 6px; padding: 11px 12px; border: 1px solid #343d4b; background: #191e26; }
-  button { cursor: pointer; font-weight: 600; background: #4c9aff; border-color: #4c9aff; color: #07121f; }
-  button.outro { background: #252c37; border-color: #343d4b; color: #e8ecf2; }
-  button:disabled { opacity: .6; cursor: default; }
-  :focus-visible { outline: 2px solid #4c9aff; outline-offset: 1px; }
-  p { margin: 0; min-height: 1.4em; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 14px/1.5 var(--fonte-texto); }
+  * { box-sizing: border-box; }
+  form { width: min(380px, calc(100vw - 32px)); }
+  [hidden] { display: none !important; }
 </style>
 </head>
-<body>
+<body class="institucional">
 <form>
-  <h1>Meu Desk</h1>
+  <h1 class="marca" aria-label="Meu Desk"><span class="selo" aria-hidden="true">M</span><span class="palavra" aria-hidden="true"><span>MEU</span><small>DESK</small></span></h1>
+  <div class="cartao-entrada" data-tema="claro">
   <label for="e">Endereço do PC</label>
-  <input id="e" placeholder="https://nome-do-pc.sua-rede.ts.net:8443" required spellcheck="false">
-  <button id="c">Conectar</button>
+  <input id="e" class="campo" placeholder="https://nome-do-pc.sua-rede.ts.net:8443" required spellcheck="false">
+  <button id="c" class="bt bt-principal">Conectar</button>
   <p id="m" role="status"></p>
-  <button id="t" type="button" class="outro" hidden></button>
+  <button id="t" type="button" class="bt" hidden></button>
+  </div>
 </form>
 <script src="inicio.js"></script>
 </body>

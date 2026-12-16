@@ -41,6 +41,7 @@ export class Terminal {
     if (this.ws && this.ws.readyState <= 1) { this.ajuste.fit(); this.x.focus(); return; }
     this.fechar();
     const x = this.x = new window.Terminal({ fontSize: 14, cursorBlink: true, scrollback: 5000,
+      theme: { background: getComputedStyle(document.documentElement).getPropertyValue('--fundo').trim() },
       fontFamily: 'Cascadia Mono, Consolas, "Roboto Mono", monospace' });
     this.ajuste = new window.FitAddon.FitAddon();
     x.loadAddon(this.ajuste);

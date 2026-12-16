@@ -57,7 +57,7 @@ ipcMain.handle('tailscale', e => {
 
 function abrir() {
   janela = new BrowserWindow({
-    width: 1280, height: 800, minWidth: 480, minHeight: 360, backgroundColor: '#0e1116', title: 'Meu Desk',
+    width: 1280, height: 800, minWidth: 480, minHeight: 360, backgroundColor: '#1a1129', title: 'Meu Desk',
     webPreferences: { preload: path.join(__dirname, 'ponte.js'), sandbox: true, contextIsolation: true, nodeIntegration: false },
   });
   const w = janela.webContents;

@@ -1,13 +1,13 @@
 {
   "name": "meu-desk",
   "productName": "Meu Desk",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Controle remoto pessoal",
   "author": "Meu Desk",
   "private": true,
   "main": "principal.js",
   "scripts": {
-    "start": "electron .",
+    "start": "node montar.js --so-copiar && electron .",
     "dist": "node montar.js"
   },
   "build": {
@@ -17,6 +17,8 @@
       "ponte.js",
       "inicio.html",
       "inicio.js",
+      "sistema.css",
+      "fontes/**",
       "endereco.json"
     ],
     "directories": {
